@@ -335,7 +335,7 @@ app.get('/stats', (req, res) => {
         hasFcmToken: !!data.fcmToken
     }));
     res.json({ users: userList, pendingCalls: pendingCalls.size, audioRelays: audioRelays.size });
-}
+});
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
