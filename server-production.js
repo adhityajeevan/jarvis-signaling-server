@@ -100,6 +100,8 @@ function handleMessage(fromUserId, fromRole, message, ws) {
             const user = users.get(fromUserId);
             if (user) user.fcmToken = message.fcmToken || '';
             console.log(`Registered ${fromUserId} (${fromRole}) with FCM token`);
+            // Send registered confirmation to client
+            ws.send(JSON.stringify({ type: 'registered', userId: fromUserId }));
             break;
 
         case 'offer':
